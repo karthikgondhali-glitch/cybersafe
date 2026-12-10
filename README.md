@@ -35,6 +35,18 @@ This project has zero runtime dependencies and ships with a built-in Node.js sta
 
 Then open `http://127.0.0.1:4173` in your browser.
 
+## Deploy to Vercel
+
+`vercel.json` and `.vercelignore` are preconfigured for zero-build static deployment with security headers, immutable `/vendor/` caching, and HTTPS camera permissions (`Permissions-Policy: camera=(self)`).
+
+1. **Via Vercel Dashboard (Recommended)**:
+   - Open `https://vercel.com/new` and import `karthikgondhali-glitch/cybersafe`.
+   - Keep **Framework Preset** as **Other** (automatically read from `vercel.json`) and click **Deploy**.
+2. **Via Vercel CLI**:
+   ```bash
+   npx vercel --prod
+   ```
+
 ## Third-Party Libraries (Bundled Locally)
 
 - `vendor/jsQR.js` — Apache-2.0

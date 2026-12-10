@@ -1,0 +1,8 @@
+server.js
+start-local.bat
+README.md
+.git
+.gitignore
+.gitattributes
+node_modules
+*.log
