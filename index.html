@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberSafe — Interactive Digital Fraud Awareness App</title>
+  <link rel="stylesheet" href="css.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <button type="button" class="brand" data-route="home" aria-label="Go to CyberSafe Home">
+      <span class="logo" aria-hidden="true">🛡️</span>
+      <span>
+        <h1>CyberSafe</h1>
+        <p>Digital Fraud Defense &amp; Awareness</p>
+      </span>
+    </button>
+
+    <div class="topbar-actions">
+      <div class="status-pill" id="headerReadinessPill" title="Your overall readiness score">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="headerScoreText">Readiness: 0%</span>
+      </div>
+      <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Toggle dark mode" title="Toggle theme">
+        🌙
+      </button>
+      <a class="sos-pill" href="tel:1930" title="India Cybercrime Helpline 1930">
+        📞 1930 SOS
+      </a>
+    </div>
+  </div>
+
+  <nav class="desktop-nav" aria-label="Primary navigation">
+    <div class="desktop-nav-inner">
+      <button type="button" class="nav-tab active" data-route="home">🏠 Home</button>
+      <button type="button" class="nav-tab" data-route="awareness">📚 Awareness</button>
+      <button type="button" class="nav-tab" data-route="simulator">🎭 Scam Simulator</button>
+      <button type="button" class="nav-tab" data-route="analyzer">🔎 Threat Analyzer</button>
+      <button type="button" class="nav-tab" data-route="quiz">🧠 Quiz</button>
+      <button type="button" class="nav-tab" data-route="report">🚨 Report Fraud</button>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <!-- HOME PAGE -->
+  <section id="page-home" class="page active" aria-labelledby="home-title">
+    <div class="hero">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">Interactive Cyber Safety Platform</span>
+          <h2 id="home-title">Spot Online Scams Before They Strike.</h2>
+          <p>
+            Practice real-world scam scenarios, inspect suspicious links and messages locally,
+            test your instincts, and build an instant cybercrime incident report if needed.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="primary" data-route="simulator">Try Scam Simulator</button>
+            <button type="button" class="ghost-btn" data-route="analyzer" data-open-tab="qr">📷 Scan QR Code</button>
+            <button type="button" class="ghost-btn" data-route="analyzer" data-open-tab="barcode">🏷️ Scan Barcode</button>
+          </div>
+        </div>
+
+        <div class="readiness-widget" aria-label="Cyber Readiness Progress">
+          <div class="readiness-top">
+            <span class="readiness-label">Cyber Readiness</span>
+            <span class="readiness-score" id="homeReadinessPercent">0%</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="readinessBar">
+            <div class="progress-fill" id="readinessFill"></div>
+          </div>
+          <div class="readiness-stats">
+            <div class="mini-stat">
+              <strong id="statLessons">0/6</strong>
+              <span>Lessons</span>
+            </div>
+            <div class="mini-stat">
+              <strong id="statSim">0/5</strong>
+              <span>Scenarios</span>
+            </div>
+            <div class="mini-stat">
+              <strong id="statQuiz">—</strong>
+              <span>Best Quiz</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip-card">
+      <div class="tip-main">
+        <span class="tip-icon" aria-hidden="true">💡</span>
+        <div>
+          <h3>Daily Safety Tip</h3>
+          <p id="dailyTipText"></p>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; flex-shrink:0;">
+        <button type="button" class="secondary small-btn" id="nextTipBtn">Next Tip</button>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <h3 class="section-title">Interactive Tools</h3>
+      <button type="button" class="ghost-btn small-btn" id="resetProgressBtn">Reset Progress</button>
+    </div>
+
+    <div class="feature-grid">
+      <button type="button" class="feature" data-route="simulator">
+        <span class="feature-icon purple" aria-hidden="true">🎭</span>
+        <strong>Scam Simulator</strong>
+        <small>Roleplay WhatsApp, SMS, UPI, and Digital Arrest scams with real-time feedback.</small>
+        <span class="feature-meta" id="cardMetaSim">0 of 5 solved →</span>
+      </button>
+
+      <button type="button" class="feature" data-route="analyzer" data-open-tab="qr">
+        <span class="feature-icon blue" aria-hidden="true">📷</span>
+        <strong>QR Scam Detector (Quishing)</strong>
+        <small>Xorlab-style QR pixel decoding, payload extraction, and contextual threat evaluation.</small>
+        <span class="feature-meta" id="cardMetaQr">Scan image or camera →</span>
+      </button>
+
+      <button type="button" class="feature" data-route="analyzer" data-open-tab="barcode">
+        <span class="feature-icon purple" aria-hidden="true">🏷️</span>
+        <strong>Barcode Scam &amp; GS1 Scanner</strong>
+        <small>Decode 1D/2D barcodes (Code 128, EAN-13, UPC), verify check digits, and spot label scams.</small>
+        <span class="feature-meta" id="cardMetaBarcode">Scan label or camera →</span>
+      </button>
+
+      <button type="button" class="feature" data-route="analyzer" data-open-tab="url">
+        <span class="feature-icon blue" aria-hidden="true">🔎</span>
+        <strong>Link &amp; Message Analyzer</strong>
+        <small>Inspect URLs and pasted messages for phishing, urgency traps, and APK risks.</small>
+        <span class="feature-meta" id="cardMetaAnalyzer">Local client-side check →</span>
+      </button>
+
+      <button type="button" class="feature" data-route="awareness">
+        <span class="feature-icon orange" aria-hidden="true">📚</span>
+        <strong>Scam Awareness Academy</strong>
+        <small>Searchable guides on Phishing, UPI/OTP, Fake Jobs, Digital Arrest, and Malicious Apps.</small>
+        <span class="feature-meta" id="cardMetaLessons">0 of 6 completed →</span>
+      </button>
+
+      <button type="button" class="feature" data-route="quiz">
+        <span class="feature-icon green" aria-hidden="true">🧠</span>
+        <strong>Cyber Safety Quiz</strong>
+        <small>10-question challenge with practice/timed mode, answer review, and score history.</small>
+        <span class="feature-meta" id="cardMetaQuiz">Start challenge →</span>
+      </button>
+
+      <button type="button" class="feature" data-route="report" style="grid-column: 1 / -1; min-height: auto;">
+        <div style="display:flex; align-items:center; gap:12px; width:100%;">
+          <span class="feature-icon red" aria-hidden="true">🚨</span>
+          <div>
+            <strong>Emergency Response &amp; Report Builder</strong>
+            <small style="display:block;">Follow the 1930 action checklist and generate a structured incident summary for cybercrime.gov.in.</small>
+          </div>
+          <span class="feature-meta" style="margin-top:0; margin-left:auto;">Open Helper →</span>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <!-- AWARENESS PAGE -->
+  <section id="page-awareness" class="page" aria-labelledby="awareness-title">
+    <div class="page-heading">
+      <div>
+        <span class="eyebrow">Knowledge Base</span>
+        <h2 id="awareness-title">Cyber Scam Awareness Academy</h2>
+        <p>Filter by scam category, inspect real-world warning signs, and mark lessons complete to boost your readiness score.</p>
+      </div>
+      <div class="pill-tag done" id="awarenessProgressBadge">0 / 6 Completed</div>
+    </div>
+
+    <div class="panel">
+      <label for="awarenessSearch" style="margin-top:0;">Search Scam Guides</label>
+      <input type="search" id="awarenessSearch" placeholder="Search e.g. UPI, OTP, APK, Digital Arrest, KYC..." autocomplete="off">
+      <div class="chip-row" id="awarenessFilters" role="group" aria-label="Filter scams by category">
+        <button type="button" class="chip active" data-filter="all">All Scams</button>
+        <button type="button" class="chip" data-filter="financial">UPI &amp; Financial</button>
+        <button type="button" class="chip" data-filter="phishing">Links &amp; Phishing</button>
+        <button type="button" class="chip" data-filter="impersonation">Calls &amp; Jobs</button>
+        <button type="button" class="chip" data-filter="malware">Apps &amp; Files</button>
+      </div>
+    </div>
+
+    <div class="lesson-list" id="awarenessList"></div>
+  </section>
+
+  <!-- SCAM SIMULATOR PAGE -->
+  <section id="page-simulator" class="page" aria-labelledby="simulator-title">
+    <div class="page-heading">
+      <div>
+        <span class="eyebrow">Interactive Training</span>
+        <h2 id="simulator-title">Spot the Scam Simulator</h2>
+        <p>Choose a realistic scenario, reveal hidden clues if needed, and pick the safest response.</p>
+      </div>
+      <div class="pill-tag done" id="simProgressBadge">0 / 5 Solved</div>
+    </div>
+
+    <div class="sim-layout">
+      <div class="sim-scenario-list" id="simScenarioList" role="list"></div>
+      <div class="sim-device" id="simStage" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- THREAT ANALYZER PAGE -->
+  <section id="page-analyzer" class="page" aria-labelledby="analyzer-title">
+    <div class="page-heading">
+      <div>
+        <span class="eyebrow">Local Threat &amp; Quishing Engine</span>
+        <h2 id="analyzer-title">QR, Link &amp; Message Threat Analyzer</h2>
+        <p>Decode QR images, inspect hidden URLs, and evaluate contextual behavioral risk locally in your browser.</p>
+      </div>
+    </div>
+
+    <div class="segmented" role="tablist" aria-label="Analyzer mode">
+      <button type="button" role="tab" aria-selected="false" id="tabQrAnalyzer" data-analyzer-tab="qr">📷 QR Scam Detector</button>
+      <button type="button" role="tab" aria-selected="false" id="tabBarcodeAnalyzer" data-analyzer-tab="barcode">🏷️ Barcode Scanner</button>
+      <button type="button" class="active" role="tab" aria-selected="true" id="tabUrlAnalyzer" data-analyzer-tab="url">🔗 URL Checker</button>
+      <button type="button" role="tab" aria-selected="false" id="tabMsgAnalyzer" data-analyzer-tab="message">💬 SMS / WhatsApp Analyzer</button>
+    </div>
+
+    <!-- QR SCAM DETECTOR TAB (XORLAB-STYLE) -->
+    <div id="analyzerQrPane" class="panel" hidden>
+      <div class="result-header" style="margin-bottom:10px;">
+        <div>
+          <h3 style="margin:0;">Xorlab-Style QR Code Quishing Detector</h3>
+          <small style="color:var(--muted);">Image Parsing → QR Extraction → URL Inspection → Contextual Behavioral Evaluation</small>
+        </div>
+        <span class="pill-tag done">Zero-Upload Local</span>
+      </div>
+
+      <div class="qr-workspace">
+        <div>
+          <div class="qr-dropzone" id="qrDropzone" tabindex="0" role="button" aria-label="Upload or drop a QR code image">
+            <span class="qr-dropzone-icon" aria-hidden="true">📷</span>
+            <strong>Drop QR image here, click to upload, or press Ctrl+V</strong>
+            <p style="margin:4px 0 0; font-size:12.5px; color:var(--muted);">Supports PNG, JPG, WebP, or email/chat screenshots containing a QR code.</p>
+            <input type="file" id="qrFileInput" accept="image/*" hidden>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
+            <button type="button" class="primary small-btn" id="qrUploadBtn">Upload QR Image</button>
+            <button type="button" class="secondary small-btn" id="qrCameraBtn">🎥 Scan with Camera</button>
+            <button type="button" class="ghost-btn small-btn" id="qrReevalBtn" disabled>Re-run Evaluation</button>
+          </div>
+
+          <div class="form-grid" style="margin-top:10px;">
+            <div>
+              <label for="qrSenderContext">Sender / Source Context</label>
+              <select id="qrSenderContext">
+                <option value="unknown_email">Unknown / Cold Email</option>
+                <option value="impersonated_it">Claims to be IT / HR / Executive</option>
+                <option value="chat_stranger">WhatsApp / SMS Stranger</option>
+                <option value="physical_sticker">Public Poster / Replaced Sticker</option>
+                <option value="trusted_verified">Verified Trusted Source</option>
+              </select>
+            </div>
+            <div>
+              <label for="qrActionContext">Requested Action</label>
+              <select id="qrActionContext">
+                <option value="mfa_login">MFA Reset / Urgent Sign-In</option>
+                <option value="receive_money">Scan to Receive Money / Refund</option>
+                <option value="kyc_suspension">KYC Update / Account Suspension</option>
+                <option value="install_app">Download App / Invoice File</option>
+                <option value="routine_info">Routine Menu / Public Info</option>
+              </select>
+            </div>
+          </div>
+
+          <label style="margin-top:14px;">Test Realistic Quishing Samples (Generates Live Scannable QR):</label>
+          <div class="chip-row" aria-label="Sample QR payloads">
+            <button type="button" class="chip sample-qr" data-qr-payload="https://login.microsoftonline.com@mfa-reset-portal.top/auth" data-sender="impersonated_it" data-action="mfa_login">Sample: M365 MFA Quish</button>
+            <button type="button" class="chip sample-qr" data-qr-payload="upi://pay?pa=refund-desk@okaxis&pn=CustomerCare&am=4999&cu=INR" data-sender="chat_stranger" data-action="receive_money">Sample: UPI Refund Trap</button>
+            <button type="button" class="chip sample-qr" data-qr-payload="http://198.51.100.42/indiapost-customs-pay" data-sender="unknown_email" data-action="kyc_suspension">Sample: Parcel IP Quish</button>
+            <button type="button" class="chip sample-qr" data-qr-payload="https://cdn-invite-update.xyz/Wedding_Card.apk" data-sender="chat_stranger" data-action="install_app">Sample: Malicious .APK QR</button>
+            <button type="button" class="chip sample-qr" data-qr-payload="https://cybercrime.gov.in/" data-sender="trusted_verified" data-action="routine_info">Sample: Official Portal</button>
+          </div>
+        </div>
+
+        <div class="qr-preview-box">
+          <video id="qrVideo" playsinline muted hidden></video>
+          <canvas id="qrCanvas" width="260" height="260" aria-label="QR code preview and detection canvas"></canvas>
+          <small id="qrPreviewStatus" style="color:var(--muted); text-align:center;">
+            Upload an image, use your camera, or pick a sample QR to start scanning.
+          </small>
+        </div>
+      </div>
+
+      <div id="qrResultBox" hidden aria-live="polite" style="margin-top:16px;"></div>
+    </div>
+
+    <!-- BARCODE SCAM SCANNER TAB (XORLAB-STYLE) -->
+    <div id="analyzerBarcodePane" class="panel" hidden>
+      <div class="result-header" style="margin-bottom:10px;">
+        <div>
+          <h3 style="margin:0;">Xorlab-Style Barcode Scam &amp; GS1 Integrity Scanner</h3>
+          <small style="color:var(--muted);">Barcode Parsing → Format &amp; Payload Extraction → GS1/URL Check → Behavioral Verdict</small>
+        </div>
+        <span class="pill-tag done">1D &amp; 2D Local</span>
+      </div>
+
+      <div class="qr-workspace">
+        <div>
+          <div class="qr-dropzone" id="barcodeDropzone" tabindex="0" role="button" aria-label="Upload or drop a barcode image">
+            <span class="qr-dropzone-icon" aria-hidden="true">🏷️</span>
+            <strong>Drop barcode image here, click to upload, or press Ctrl+V</strong>
+            <p style="margin:4px 0 0; font-size:12.5px; color:var(--muted);">Supports Code 128, EAN-13, EAN-8, UPC-A, Code 39, ITF, PDF417, DataMatrix &amp; Aztec.</p>
+            <input type="file" id="barcodeFileInput" accept="image/*" hidden>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
+            <button type="button" class="primary small-btn" id="barcodeUploadBtn">Upload Barcode Image</button>
+            <button type="button" class="secondary small-btn" id="barcodeCameraBtn">🎥 Scan with Camera</button>
+            <button type="button" class="ghost-btn small-btn" id="barcodeReevalBtn" disabled>Re-run Evaluation</button>
+          </div>
+
+          <div class="form-grid" style="margin-top:10px;">
+            <div>
+              <label for="barcodeSenderContext">Label / Source Context</label>
+              <select id="barcodeSenderContext">
+                <option value="courier_parcel">Courier Parcel / Delivery Label</option>
+                <option value="email_invoice">Email / PDF Invoice Attachment</option>
+                <option value="gift_voucher">Gift Card / Cashback Voucher</option>
+                <option value="retail_product">Retail Product / Medicine Pack</option>
+                <option value="trusted_inventory">Verified Internal / Store POS</option>
+              </select>
+            </div>
+            <div>
+              <label for="barcodeActionContext">Prompted Action</label>
+              <select id="barcodeActionContext">
+                <option value="pay_fee">Pay COD / Customs / Activation Fee</option>
+                <option value="login_verify">Open Link to Verify / Claim</option>
+                <option value="install_app">Download Tracking / Wallet App</option>
+                <option value="authenticity_check">Verify Brand / Serial Authenticity</option>
+                <option value="routine_lookup">Routine Product / Ticket Lookup</option>
+              </select>
+            </div>
+          </div>
+
+          <label style="margin-top:14px;">Test Realistic Barcode Samples (Generates Live Scannable Barcode):</label>
+          <div class="chip-row" aria-label="Sample barcode payloads">
+            <button type="button" class="chip sample-barcode" data-bc-format="CODE128" data-bc-payload="http://bit.ly/indiapost-cod-fee" data-sender="courier_parcel" data-action="pay_fee">Sample: Fake Courier Link</button>
+            <button type="button" class="chip sample-barcode" data-bc-format="CODE128" data-bc-payload="https://apk-drop.xyz/TrackApp.apk" data-sender="email_invoice" data-action="install_app">Sample: Malicious .APK Label</button>
+            <button type="button" class="chip sample-barcode" data-bc-format="CODE128" data-bc-payload="GIFT-CLAIM-PAY-FEE-4999" data-sender="gift_voucher" data-action="pay_fee">Sample: Gift Voucher Trap</button>
+            <button type="button" class="chip sample-barcode" data-bc-format="EAN13" data-bc-payload="2012345678903" data-sender="retail_product" data-action="authenticity_check">Sample: In-Store / Tampered EAN-13</button>
+            <button type="button" class="chip sample-barcode" data-bc-format="EAN13" data-bc-payload="8901030895555" data-sender="retail_product" data-action="routine_lookup">Sample: Valid India GS1 (890)</button>
+          </div>
+        </div>
+
+        <div class="qr-preview-box">
+          <video id="barcodeVideo" playsinline muted hidden></video>
+          <canvas id="barcodeCanvas" width="300" height="160" aria-label="Barcode preview and detection canvas"></canvas>
+          <small id="barcodePreviewStatus" style="color:var(--muted); text-align:center;">
+            Upload a barcode image, scan via camera, or pick a sample barcode to inspect.
+          </small>
+        </div>
+      </div>
+
+      <div id="barcodeResultBox" hidden aria-live="polite" style="margin-top:16px;"></div>
+    </div>
+
+    <!-- URL CHECKER TAB -->
+    <div id="analyzerUrlPane" class="panel">
+      <label for="urlInput" style="margin-top:0;">Enter a Website URL to Inspect</label>
+      <div class="input-row">
+        <input type="text" id="urlInput" placeholder="Example: http://sbi-kyc-update.example.com/login" autocomplete="off">
+        <button type="button" class="primary" id="analyzeUrlBtn">Analyze URL</button>
+      </div>
+
+      <div class="chip-row" aria-label="Sample URLs to test">
+        <button type="button" class="chip sample-url" data-url="https://cybercrime.gov.in/">Test: Official Portal</button>
+        <button type="button" class="chip sample-url" data-url="http://192.168.1.45/sbi-login">Test: Raw IP + HTTP</button>
+        <button type="button" class="chip sample-url" data-url="https://paytm.com@evil-verify.tk/kyc">Test: @ Userinfo Trick</button>
+        <button type="button" class="chip sample-url" data-url="https://xn--pypal-4ve.com/signin">Test: Punycode Lookalike</button>
+      </div>
+
+      <div id="urlResultBox" hidden aria-live="polite" style="margin-top:16px;"></div>
+    </div>
+
+    <!-- MESSAGE ANALYZER TAB -->
+    <div id="analyzerMsgPane" class="panel" hidden>
+      <label for="msgInput" style="margin-top:0;">Paste a Suspicious SMS, WhatsApp, or Email Message</label>
+      <textarea id="msgInput" placeholder="Paste the message text here to detect urgency traps, OTP/PIN requests, fake prizes, or digital arrest threats..."></textarea>
+
+      <div class="chip-row" aria-label="Sample messages to test">
+        <button type="button" class="chip sample-msg" data-msg="URGENT: Your bank account will be blocked within 2 hours! Update KYC immediately at http://bank-kyc-verify.top or share OTP received on your mobile.">Test: KYC Urgency</button>
+        <button type="button" class="chip sample-msg" data-msg="Congratulations! You won Rs 25,00,000 in KBC Lucky Draw. Pay Rs 2,500 processing fee via UPI to claim your prize today.">Test: Fake Prize</button>
+        <button type="button" class="chip sample-msg" data-msg="This is CBI Narcotics Dept. A parcel in your Aadhaar is seized. Stay on video call for digital arrest verification or transfer security deposit.">Test: Digital Arrest</button>
+        <button type="button" class="chip sample-msg" data-msg="Hi, please download Wedding_Invite.apk to see our ceremony photos and venue details.">Test: Malicious APK</button>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="primary" id="analyzeMsgBtn">Scan Message</button>
+        <button type="button" class="secondary" id="clearMsgBtn">Clear</button>
+      </div>
+
+      <div id="msgResultBox" hidden aria-live="polite" style="margin-top:16px;"></div>
+    </div>
+
+    <div class="panel" id="scanHistoryPanel">
+      <div class="section-header" style="margin:0 0 8px;">
+        <h3 style="margin:0;">Recent Local Checks</h3>
+        <button type="button" class="ghost-btn small-btn" id="clearHistoryBtn">Clear History</button>
+      </div>
+      <div id="scanHistoryList" class="history-list"></div>
+    </div>
+
+    <div class="notice">
+      <p>
+        <strong>Educational Disclaimer:</strong> This analyzer inspects link structure and message keywords locally in your browser.
+        It does not connect to live threat databases. A "Low Risk" result never guarantees a site is safe—always verify independently and never open suspicious links.
+      </p>
+    </div>
+  </section>
+
+  <!-- QUIZ PAGE -->
+  <section id="page-quiz" class="page" aria-labelledby="quiz-title">
+    <div class="page-heading">
+      <div>
+        <span class="eyebrow">Knowledge Check</span>
+        <h2 id="quiz-title">Cyber Safety Interactive Quiz</h2>
+        <p>Test your ability to detect scams, protect credentials, and respond to cyber fraud.</p>
+      </div>
+      <div class="pill-tag" id="quizBestBadge">Best Score: —</div>
+    </div>
+
+    <div class="panel" id="quizContainer"></div>
+  </section>
+
+  <!-- REPORT PAGE -->
+  <section id="page-report" class="page" aria-labelledby="report-title">
+    <div class="page-heading">
+      <div>
+        <span class="eyebrow">Incident Response</span>
+        <h2 id="report-title">Report Cybercrime in India</h2>
+        <p>Act immediately to freeze fraudulent transfers, preserve evidence, and prepare your official report.</p>
+      </div>
+    </div>
+
+    <div class="emergency-card">
+      <h3>National Cyber Crime Helpline (India)</h3>
+      <div class="helpline">1930</div>
+      <p style="margin:0 0 12px;">
+        Call <strong>1930</strong> immediately for financial cyber fraud (UPI, card, or net banking). Reporting within the "Golden Hour" helps authorities freeze funds before withdrawal.
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <a class="danger-btn" href="tel:1930">📞 Call 1930 Now</a>
+        <a class="primary" href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">
+          🌐 Open cybercrime.gov.in ↗
+        </a>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="section-header" style="margin:0 0 10px;">
+        <h3 style="margin:0;">Immediate Action Checklist</h3>
+        <span class="pill-tag done" id="checklistBadge">0 / 5 Done</span>
+      </div>
+      <div class="progress-track light" style="margin-bottom:12px;">
+        <div class="progress-fill" id="checklistFill"></div>
+      </div>
+      <div id="reportChecklist"></div>
+    </div>
+
+    <div class="panel">
+      <h3>Incident Summary Builder (Private &amp; Local)</h3>
+      <p>Organize key facts before calling 1930 or filing on <strong>cybercrime.gov.in</strong>. Nothing entered here is uploaded or sent anywhere.</p>
+
+      <form id="reportForm">
+        <div class="form-grid">
+          <div>
+            <label for="repCategory">Fraud Category</label>
+            <select id="repCategory">
+              <option value="UPI / Payment Fraud">UPI / Payment Fraud</option>
+              <option value="Phishing Link / OTP Theft">Phishing Link / OTP Theft</option>
+              <option value="Fake Job / Task Scam">Fake Job / Task Scam</option>
+              <option value="Digital Arrest / Impersonation">Digital Arrest / Impersonation</option>
+              <option value="Malicious App / APK">Malicious App / APK</option>
+              <option value="Fake Prize / Lottery">Fake Prize / Lottery</option>
+            </select>
+          </div>
+          <div>
+            <label for="repAmount">Amount Lost (INR, if any)</label>
+            <input type="number" id="repAmount" min="0" placeholder="e.g. 5000">
+          </div>
+          <div>
+            <label for="repDateTime">Date &amp; Approximate Time</label>
+            <input type="text" id="repDateTime" placeholder="e.g. 10 Dec 2026, 3:45 PM">
+          </div>
+          <div>
+            <label for="repTxnId">Transaction / UTR / Reference ID</label>
+            <input type="text" id="repTxnId" placeholder="e.g. 432198765432">
+          </div>
+        </div>
+
+        <label for="repSuspect">Suspect Phone / UPI ID / Website / Handle</label>
+        <input type="text" id="repSuspect" placeholder="e.g. +91-98XXXXXXXX, scammer@upi, http://...">
+
+        <label for="repNotes">Brief Sequence of Events &amp; Evidence Held</label>
+        <textarea id="repNotes" placeholder="Describe what happened and list screenshots, call logs, or bank SMS alerts saved..."></textarea>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
+          <button type="submit" class="primary">Generate Summary</button>
+          <button type="button" class="secondary" id="copyReportBtn">Copy Summary</button>
+          <button type="button" class="secondary" id="downloadReportBtn">Download .txt</button>
+          <button type="button" class="ghost-btn" id="clearReportBtn">Reset Form</button>
+        </div>
+      </form>
+
+      <pre class="report-preview" id="reportPreview" hidden></pre>
+    </div>
+  </section>
+
+  <footer class="app-footer">
+    <p><strong>CyberSafe</strong> • Interactive Digital Fraud Awareness Web Application • Learn • Identify • Protect</p>
+  </footer>
+</main>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="bottom-nav" aria-label="Mobile navigation">
+  <button type="button" class="nav-item active" data-route="home">
+    <span aria-hidden="true">🏠</span>
+    <small>Home</small>
+  </button>
+  <button type="button" class="nav-item" data-route="awareness">
+    <span aria-hidden="true">📚</span>
+    <small>Learn</small>
+  </button>
+  <button type="button" class="nav-item" data-route="simulator">
+    <span aria-hidden="true">🎭</span>
+    <small>Simulate</small>
+  </button>
+  <button type="button" class="nav-item" data-route="analyzer">
+    <span aria-hidden="true">🔎</span>
+    <small>Scan</small>
+  </button>
+  <button type="button" class="nav-item" data-route="quiz">
+    <span aria-hidden="true">🧠</span>
+    <small>Quiz</small>
+  </button>
+  <button type="button" class="nav-item" data-route="report">
+    <span aria-hidden="true">🚨</span>
+    <small>Report</small>
+  </button>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="vendor/jsQR.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="vendor/zxing.min.js"></script>
+<script src="vendor/JsBarcode.all.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
