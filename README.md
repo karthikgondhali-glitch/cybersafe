@@ -14,13 +14,24 @@ A zero-dependency, client-side interactive web application for cyber safety educ
 - **Interactive Cyber Safety Quiz (`#quiz`)**: 10-question randomized quiz with Practice and Timed Challenge (`20s/question`) modes, instant explanations, and full answer review.
 - **Emergency Response & Report Builder (`#report`)**: India cybercrime helpline (`1930`), link to `https://cybercrime.gov.in/`, 5-step immediate action checklist, and local incident summary generator with Copy and `.txt` download.
 
-## Run Locally
+## Host Locally
 
-Serve the repository folder with any static HTTP server (required for camera access and clean local routing):
+This project has zero runtime dependencies and ships with a built-in Node.js static server:
 
-```bash
-npx serve . -l 4173
-```
+1. **Using npm or Node.js** (recommended):
+   ```bash
+   npm start
+   # or
+   node server.js
+   # custom port:
+   node server.js --port 8080
+   ```
+2. **Windows 1-Click Launcher**:
+   Double-click `start-local.bat` to launch the local server and open `http://127.0.0.1:4173` automatically.
+3. **Alternative static server**:
+   ```bash
+   npx serve . -l 4173
+   ```
 
 Then open `http://127.0.0.1:4173` in your browser.
 
